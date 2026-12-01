@@ -12,12 +12,22 @@
   --success: #66bb6a;
   --warning: #ffa726;
   --error: #f44336;
-  color-scheme: dark;
+  /* No color-scheme on :root: if an embedded page's colour scheme differs
+     from Owlbear Rodeo's, the browser paints an opaque backdrop behind the
+     frame and hides the popover's blurred background. It is set on .app
+     instead, which still styles the form controls. */
 }
 
 :root[data-mode="light"] {
   --border: rgba(0, 0, 0, 0.12);
   --surface: rgba(0, 0, 0, 0.04);
+}
+
+.app {
+  color-scheme: dark;
+}
+
+:root[data-mode="light"] .app {
   color-scheme: light;
 }
 
