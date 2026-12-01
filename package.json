@@ -1,7 +1,7 @@
 {
   "name": "owlbear-token-label-styler",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Owlbear Rodeo extension that styles the native labels of every token in the current scene.",
   "type": "module",
   "scripts": {

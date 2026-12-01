@@ -1,6 +1,6 @@
 {
   "name": "Token Label Styler",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "manifest_version": 1,
   "author": "GroudonMcL",
   "description": "Restyle the native labels of every token in the current scene: font, size, colour, alignment and label padding.",
