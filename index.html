@@ -11,15 +11,23 @@
         <h1>Token Label Styler</h1>
       </header>
 
-      <section class="preview-section" aria-label="Preview">
-        <div class="preview-stage">
-          <div class="preview-token" aria-hidden="true"></div>
-          <div class="preview-label" id="preview-label">Goblin Warrior</div>
-        </div>
-        <p class="preview-caption">Preview only (approximate). The scene does not change until you apply.</p>
-      </section>
-
       <form id="settings-form" class="settings" autocomplete="off">
+        <div class="top">
+          <section class="preview-stage" aria-label="Preview">
+            <div class="preview-token" aria-hidden="true"></div>
+            <div class="preview-label" id="preview-label">Goblin Warrior</div>
+          </section>
+
+          <fieldset class="scope">
+            <legend>Apply to</legend>
+            <div class="checks">
+              <label><input type="checkbox" name="characters" /> Characters</label>
+              <label><input type="checkbox" name="mounts" /> Mounts</label>
+              <label><input type="checkbox" name="props" /> Props</label>
+            </div>
+          </fieldset>
+        </div>
+
         <fieldset>
           <legend>Typography</legend>
 
@@ -89,27 +97,8 @@
             </div>
           </div>
 
-          <details class="note">
-            <summary>Why no background colour, opacity or corner radius?</summary>
-            <p>
-              Owlbear Rodeo's native token labels only expose text style
-              properties. Padding is a single value applied to every side, and
-              line height controls the vertical space around each line. Lower
-              values of both shrink the label background. Background colour,
-              opacity and corner radius are drawn by Owlbear Rodeo and cannot be
-              changed by extensions without replacing the label.
-            </p>
-          </details>
         </fieldset>
 
-        <fieldset>
-          <legend>Apply to</legend>
-          <div class="checks">
-            <label><input type="checkbox" name="characters" /> Characters</label>
-            <label><input type="checkbox" name="mounts" /> Mounts</label>
-            <label><input type="checkbox" name="props" /> Props</label>
-          </div>
-        </fieldset>
       </form>
 
       <section class="actions" aria-label="Actions">

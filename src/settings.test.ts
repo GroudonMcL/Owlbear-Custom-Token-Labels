@@ -19,12 +19,14 @@ class MemoryStore implements KeyValueStore {
 }
 
 describe("settings", () => {
-  it("defaults to serif, 18, white, centred", () => {
+  it("defaults to serif, 12, white, centred, padding 2, line height 1", () => {
     expect(DEFAULT_SETTINGS.label).toMatchObject({
       fontFamily: "serif",
-      fontSize: 18,
+      fontSize: 12,
       fillColor: "#ffffff",
       textAlign: "CENTER",
+      padding: 2,
+      lineHeight: 1,
     });
   });
 

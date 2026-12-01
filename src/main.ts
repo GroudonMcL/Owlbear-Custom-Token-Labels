@@ -129,8 +129,29 @@ document.getElementById("reset")!.addEventListener("click", reset);
 
 refreshSceneStatus();
 
+/**
+ * Sizes the action popover to the panel's content so it opens without a
+ * scrollbar, and grows or shrinks as result messages appear. Owlbear Rodeo
+ * caps the height to the window, so the page can still scroll on very small
+ * screens.
+ */
+function fitPopoverToContent() {
+  const app = document.querySelector<HTMLElement>(".app");
+  if (!app) return;
+  let last = 0;
+  const fit = () => {
+    const height = Math.ceil(app.getBoundingClientRect().height);
+    if (height === last) return;
+    last = height;
+    OBR.action.setHeight(height).catch(() => {});
+  };
+  new ResizeObserver(fit).observe(app);
+  fit();
+}
+
 if (OBR.isAvailable) {
   OBR.onReady(async () => {
+    fitPopoverToContent();
     OBR.theme.getTheme().then(applyTheme).catch(() => {});
     OBR.theme.onChange(applyTheme);
 

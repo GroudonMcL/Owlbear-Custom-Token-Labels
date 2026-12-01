@@ -8,6 +8,7 @@
   --primary: #bb99ff;
   --primary-contrast: rgba(0, 0, 0, 0.87);
   --border: rgba(255, 255, 255, 0.12);
+  --surface: rgba(255, 255, 255, 0.05);
   --success: #66bb6a;
   --warning: #ffa726;
   --error: #f44336;
@@ -16,6 +17,7 @@
 
 :root[data-mode="light"] {
   --border: rgba(0, 0, 0, 0.12);
+  --surface: rgba(0, 0, 0, 0.04);
   color-scheme: light;
 }
 
@@ -36,7 +38,7 @@ body {
 .app {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   padding: 12px 16px 16px;
 }
 
@@ -46,29 +48,36 @@ body {
   font-weight: 500;
 }
 
-/* Preview */
+/* Preview + "Apply to", side by side */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
 .preview-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-height: 120px;
-  padding: 12px;
+  min-width: 0;
+  padding: 8px;
   border-radius: 8px;
   border: 1px dashed var(--border);
   background:
-    repeating-conic-gradient(rgba(255, 255, 255, 0.04) 0% 25%, transparent 0% 50%) 0 0 / 24px 24px,
+    repeating-conic-gradient(rgba(255, 255, 255, 0.04) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px,
     #4a5a3a;
   overflow: hidden;
 }
 
 .preview-token {
-  width: 56px;
-  height: 56px;
+  flex: none;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #9fb4c7, #4b6177);
-  border: 3px solid #d9d2b6;
+  border: 2px solid #d9d2b6;
 }
 
 /* Approximation of Owlbear Rodeo's native label background. */
@@ -81,29 +90,26 @@ body {
   overflow-wrap: anywhere;
 }
 
-.preview-caption {
-  margin: 6px 0 0;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-align: center;
-}
-
 /* Form */
 .settings {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 fieldset {
+  /* Fieldsets default to min-width: min-content, which let long select
+     options push them past the panel edge. */
+  min-width: 0;
   margin: 0;
-  padding: 8px 12px 12px;
+  padding: 6px 12px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--paper);
+  /* Translucent so the popover's own background shows through. */
+  background: var(--surface);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 legend {
@@ -117,7 +123,7 @@ legend {
 
 .row {
   display: grid;
-  grid-template-columns: 7.5em 1fr;
+  grid-template-columns: 7.5em minmax(0, 1fr);
   align-items: center;
   gap: 8px;
 }
@@ -142,6 +148,7 @@ legend {
 select,
 input[type="number"] {
   width: 100%;
+  min-width: 0;
   padding: 4px 6px;
   border: 1px solid var(--border);
   border-radius: 4px;
@@ -204,22 +211,19 @@ input[type="radio"] {
 
 .checks {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.note {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
-.note summary {
-  cursor: pointer;
-}
-
-.note p {
-  margin: 6px 0 0;
-  line-height: 1.4;
+.checks input {
+  margin: 0;
 }
 
 /* Actions */
@@ -238,7 +242,7 @@ input[type="radio"] {
 button {
   font: inherit;
   border-radius: 20px;
-  padding: 8px 16px;
+  padding: 6px 16px;
   cursor: pointer;
   border: 1px solid transparent;
 }
@@ -253,7 +257,7 @@ button.primary {
   color: var(--primary-contrast);
   font-weight: 500;
   font-size: 1rem;
-  padding: 10px 16px;
+  padding: 8px 16px;
 }
 
 button.secondary {
@@ -266,7 +270,7 @@ button.secondary {
   padding: 8px 12px;
   border-radius: 8px;
   border-left: 4px solid var(--text-muted);
-  background: var(--paper);
+  background: var(--surface);
   font-size: 0.85rem;
 }
 

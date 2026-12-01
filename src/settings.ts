@@ -58,7 +58,7 @@ export const LIMITS = {
 export const DEFAULT_SETTINGS: Settings = {
   label: {
     fontFamily: "serif",
-    fontSize: 18,
+    fontSize: 12,
     fontWeight: 400,
     fillColor: "#ffffff",
     fillOpacity: 1,
@@ -66,7 +66,7 @@ export const DEFAULT_SETTINGS: Settings = {
     // The SDK's default image label uses padding 8 and line height 1.5, which
     // makes the background noticeably larger than the text. Tighter defaults.
     padding: 2,
-    lineHeight: 1.1,
+    lineHeight: 1,
   },
   scope: {
     characters: true,

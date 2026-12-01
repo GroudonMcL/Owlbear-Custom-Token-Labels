@@ -140,7 +140,7 @@ describe("applyToScene", () => {
     expect(after.text.style).toEqual({
       ...original.text.style,
       fontFamily: "serif",
-      fontSize: 18,
+      fontSize: label.fontSize,
       fillColor: "#ffffff",
       textAlign: "CENTER",
       padding: label.padding,

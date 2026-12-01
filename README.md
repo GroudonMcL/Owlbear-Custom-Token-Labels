@@ -10,7 +10,7 @@ every player in the room sees them and they persist with the scene.
 ## Features
 
 - **Token Label Styler** action in the room's extension bar. Clicking it opens a compact settings popover.
-- Defaults: **Serif, size 18, white, centred**, plus tight spacing (padding 2, line height 1.1).
+- Defaults: **Serif, size 12, white, centred**, plus tight spacing (padding 2, line height 1).
 - Live preview (approximate, clearly marked) that never touches the scene.
 - **Apply to All Tokens** restyles every label on the chosen layers (Characters and Mounts by default, Props optional). It:
   - changes only label style fields; label text and all other token data are left as they are;
